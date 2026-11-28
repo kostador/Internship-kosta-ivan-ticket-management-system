@@ -152,7 +152,32 @@ REST_FRAMEWORK = {
 
     'DEFAULT_THROTTLE_CLASSES': [
         'rest_framework.throttling.ScopedRateThrottle',
-    ]
+    ],
+
+    'DEFAULT_SCHEMA_CLASS':
+        'drf_spectacular.openapi.AutoSchema',
 }
 
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Ticket Management API',
+    'DESCRIPTION': 'API documentation for the Ticket Management System',
+    'Version': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+
+    'COMPONENTS': {
+        'securitySchemes': {
+            'TokenAuth': {
+                'type': 'apiKey',
+                'in': 'header',
+                'name': 'Authorization',
+                'description': 'Enter: Token followed by your authentication token.',
+            }
+        }
+    },
+    'Security': [
+        {
+            'TokenAuth': []
+        }
+    ],
+}
 
