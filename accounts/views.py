@@ -8,6 +8,7 @@ from rest_framework import status
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.permissions import IsAuthenticated,AllowAny
+from drf_spectacular.utils import extend_schema
 
 class RegisterView(generics.CreateAPIView):
 
@@ -21,6 +22,12 @@ class RegisterView(generics.CreateAPIView):
 
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
+
+    @extend_schema(
+        summary="Logout",
+        description="Invalidates the authentication token of the current user.",
+        responses={200: dict},
+    )
 
     def post(self,request):
         Token.objects.filter(user=request.user).delete()
