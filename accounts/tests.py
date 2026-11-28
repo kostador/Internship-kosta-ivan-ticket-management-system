@@ -8,15 +8,17 @@ from accounts.models import User
 
 
 class UserModelTest(TestCase):
-
+    #Test 1: Check that a new user gets the Employee role by default.
     def test_create_employee(self):
         user = User.objects.create_user(username="employee1", password="testpassword123")
         self.assertEqual(user.role, User.Role.EMPLOYEE)
 
+    #Test 2: Check that an Admin user can be created.
     def test_create_admin(self):
         user = User.objects.create_user(username="admin", password="testpassword",role=User.Role.ADMIN)
         self.assertEqual(user.role, User.Role.ADMIN)
 
+    #Test 3: Check that the user's password is securely hashed.
     def test_password_is_hashed(self):
         user = User.objects.create_user(username="employee2", password="testpassword123")
 
@@ -24,9 +26,11 @@ class UserModelTest(TestCase):
         self.assertTrue(user.check_password("testpassword123"))
 
 class AuthenticationTests(APITestCase):
+
     def setUp(self):
         self.user = User.objects.create_user(username="testemployee", password="testpassword123")
 
+    #Test 4: Check that a new user can register.
     def test_user_registration(self):
         url = reverse('register')
 
@@ -41,6 +45,7 @@ class AuthenticationTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(User.objects.filter(username="newemployee").exists())
 
+    #Test 5: Check that a registered user can log in and receive a token.
     def test_user_login(self):
         url = reverse('login')
 
@@ -53,6 +58,7 @@ class AuthenticationTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn("token", response.data)
 
+    #Test 6: Check that an authenticated user can log out.
     def test_user_logout(self):
         token = Token.objects.create(user=self.user)
 
@@ -64,6 +70,7 @@ class AuthenticationTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertFalse(Token.objects.filter(user=self.user).exists())
 
+    #Test 7: Check that an unauthenticated user cannot log out.
     def test_logout_without_authentication(self):
         url = reverse('logout')
 

@@ -138,6 +138,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = "accounts.User"
 
+#Configure token-based authentication and API permissions.
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',
@@ -158,6 +159,7 @@ REST_FRAMEWORK = {
         'drf_spectacular.openapi.AutoSchema',
 }
 
+#Configure Swagger API documentation.
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Ticket Management API',
     'DESCRIPTION': 'API documentation for the Ticket Management System',

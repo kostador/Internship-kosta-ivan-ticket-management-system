@@ -10,6 +10,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.permissions import IsAuthenticated,AllowAny
 from drf_spectacular.utils import extend_schema
 
+# Handles new user registration.
 class RegisterView(generics.CreateAPIView):
 
     queryset = User.objects.all()
@@ -20,6 +21,7 @@ class RegisterView(generics.CreateAPIView):
 
     authentication_classes = []
 
+#Handles user logout and invalidates the authentication token
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -36,6 +38,7 @@ class LogoutView(APIView):
                         status=status.HTTP_200_OK
                         )
 
+#Handles user login and applies rate limiting.
 class LoginView(ObtainAuthToken):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'login'
