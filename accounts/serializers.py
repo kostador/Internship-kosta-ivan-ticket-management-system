@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from . models import User
+from rest_framework.authtoken.serializers import AuthTokenSerializer
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -27,3 +28,7 @@ class UserSerializer(serializers.ModelSerializer):
         user.save()
 
         return user
+
+
+class LoginSerializer(AuthTokenSerializer):
+    password = serializers.CharField(style={'input_type': 'password'},trim_whitespace=False,write_only=True)

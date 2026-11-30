@@ -9,6 +9,7 @@ from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.permissions import IsAuthenticated,AllowAny
 from drf_spectacular.utils import extend_schema
+from .serializers import LoginSerializer
 
 # Handles new user registration.
 class RegisterView(generics.CreateAPIView):
@@ -40,6 +41,7 @@ class LogoutView(APIView):
 
 #Handles user login and applies rate limiting.
 class LoginView(ObtainAuthToken):
+    serializer_class = LoginSerializer
     permission_classes = [AllowAny]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'login'
