@@ -137,3 +137,49 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = "accounts.User"
+
+#Configure token-based authentication and API permissions.
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+
+    'DEFAULT_THROTTLE_RATES': {
+        'login': '5/minute',
+    },
+
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.ScopedRateThrottle',
+    ],
+
+    'DEFAULT_SCHEMA_CLASS':
+        'drf_spectacular.openapi.AutoSchema',
+}
+
+#Configure Swagger API documentation.
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Ticket Management API',
+    'DESCRIPTION': 'API documentation for the Ticket Management System',
+    'Version': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+
+    'COMPONENTS': {
+        'securitySchemes': {
+            'TokenAuth': {
+                'type': 'apiKey',
+                'in': 'header',
+                'name': 'Authorization',
+                'description': 'Enter: Token followed by your authentication token.',
+            }
+        }
+    },
+    'Security': [
+        {
+            'TokenAuth': []
+        }
+    ],
+}
+
