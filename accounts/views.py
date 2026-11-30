@@ -40,5 +40,6 @@ class LogoutView(APIView):
 
 #Handles user login and applies rate limiting.
 class LoginView(ObtainAuthToken):
+    permission_classes = [AllowAny]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'login'
