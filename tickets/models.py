@@ -5,6 +5,7 @@ from django.conf import settings
 class Ticket(models.Model):
 
     class Priority(models.TextChoices):
+        #enumerate choices for ticket priority
         LOW = "LOW", "Low" # first is database value, second is display value
         MEDIUM = "MEDIUM", "Medium"
         HIGH = "HIGH", "High"

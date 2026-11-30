@@ -4,8 +4,17 @@ from django.conf import settings
 
 class Sprint(models.Model):
 
-    #TODO some fields are missing
+    class Status(models.TextChoices):
+        # enumerate choices for sprint status
+        ACTIVE = 'ACTIVE', "Active" # first is database value, second is display value
+        CLOSED = 'CLOSED', "Closed"
 
+    # sprint status field
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.ACTIVE,
+    )
     # name and description fields
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
@@ -25,5 +34,14 @@ class Sprint(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        constraints = [
+            models.CheckConstraint( # start date must be at least earlier than end date
+                condition=models.Q(
+                    end_date__gte=models.F("start_date")
+                ),
+                name="valid_sprint_dates",
+            ),
+        ]
     def __str__(self):
         return self.name
