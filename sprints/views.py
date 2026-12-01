@@ -81,7 +81,7 @@ class SprintViewSet(viewsets.ModelViewSet):
         #pagination
         page = self.paginate_queryset(tickets)
         if page is not None:
-            serializer = self.get_serializer(page, many=True)
+            serializer = TicketSerializer(page, many=True)
 
             return self.get_paginated_response(serializer.data)
 
