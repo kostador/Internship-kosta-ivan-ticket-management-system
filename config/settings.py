@@ -157,6 +157,9 @@ REST_FRAMEWORK = {
 
     'DEFAULT_SCHEMA_CLASS':
         'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_PAGINATION_CLASS': 'config.pagination.CustomPagination',
+    'PAGE_SIZE': 10,
+
 }
 
 #Configure Swagger API documentation.
