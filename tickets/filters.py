@@ -6,7 +6,7 @@ from .models import Ticket
 class TicketFilter(filters.FilterSet):
 
     # filter by partial name
-    name = filters.CharFilter(lookup_expr="icontains")
+    title = filters.CharFilter(lookup_expr="icontains")
 
     # filter by dates
     created_at = filters.DateFromToRangeFilter()
@@ -16,7 +16,7 @@ class TicketFilter(filters.FilterSet):
         model = Ticket
 
         fields = (
-            'name',
+            'title',
             'priority',
             'assignee',
             'sprint',
