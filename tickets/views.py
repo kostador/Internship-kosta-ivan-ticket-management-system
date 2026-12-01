@@ -12,6 +12,7 @@ from django.shortcuts import get_object_or_404
 from accounts.models import User
 from django_filters.rest_framework import DjangoFilterBackend
 from .filters import TicketFilter, UserTicketFilter
+from drf_spectacular.utils import extend_schema
 
 # tickets CRUD
 class TicketViewSet(ModelViewSet):
@@ -41,12 +42,20 @@ class TicketViewSet(ModelViewSet):
         serializer.save(creator=self.request.user)
 
     # get backlog ( tickets which are not assigned to a sprint )
+    @extend_schema(responses=TicketSerializer(many=True))
     @action(detail=False, methods=['get']) # detail = false because we dont need a sprint ID to look them up
     def backlog(self, request):
 
         tickets = self.get_queryset().filter(sprint__isnull=True)
 
         tickets = self.filter_queryset(tickets)
+
+        #pagination
+        page = self.paginate_queryset(tickets)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+
+            return self.get_paginated_response(serializer.data)
 
         serializer = self.get_serializer(tickets, many=True)
 

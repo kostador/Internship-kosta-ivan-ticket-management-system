@@ -13,6 +13,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from .filters import SprintFilter
 from rest_framework.exceptions import PermissionDenied
 from accounts.models import User
+from drf_spectacular.utils import extend_schema
 
 class SprintViewSet(viewsets.ModelViewSet):
 
@@ -48,6 +49,7 @@ class SprintViewSet(viewsets.ModelViewSet):
 
 
     # get the tickets in a specific sprint
+    @extend_schema(responses=TicketSerializer(many=True))
     @action(detail=True, methods=['get'])
     def tickets(self, request, pk=None):
 
@@ -75,6 +77,13 @@ class SprintViewSet(viewsets.ModelViewSet):
             raise ValidationError(ticket_filter.errors)
 
         tickets = ticket_filter.qs # queryset with filters applied
+
+        #pagination
+        page = self.paginate_queryset(tickets)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+
+            return self.get_paginated_response(serializer.data)
 
         serializer = TicketSerializer(
             tickets,

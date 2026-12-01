@@ -5,7 +5,7 @@ from .models import Ticket
 # ticket filtering
 class TicketFilter(filters.FilterSet):
 
-    # filter by partial name
+    # filter by partial title
     title = filters.CharFilter(lookup_expr="icontains")
 
     # filter by dates
@@ -45,6 +45,7 @@ class UserTicketFilter(filters.FilterSet):
 class SprintTicketFilter(filters.FilterSet):
 
     # filter by dates
+    # TODO check which fields we want to filter by
     created_at = filters.DateFromToRangeFilter()
     updated_at = filters.DateFromToRangeFilter()
 
