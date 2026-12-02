@@ -7,7 +7,9 @@ from sprints.models import Sprint
 from datetime import timedelta
 from django.urls import reverse
 from django.utils import timezone
+from django.test import override_settings
 
+@override_settings(SECURE_SSL_REDIRECT=False) #override disabled HTTPS
 class TicketTests(APITestCase):
     """
     Test ticket CRUD, authorization, filtering, validation and pagination.

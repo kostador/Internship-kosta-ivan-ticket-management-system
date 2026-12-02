@@ -6,8 +6,9 @@ from rest_framework.test import APITestCase
 from accounts.models import User
 from sprints.models import Sprint
 from tickets.models import Ticket
+from django.test import override_settings
 
-
+@override_settings(SECURE_SSL_REDIRECT=False) #override to disabled HTTPS
 class SprintTests(APITestCase):
 
     def setUp(self):
