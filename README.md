@@ -8,7 +8,7 @@ A backend application for managing tickets and sprints, developed using Django, 
 The system supports two user roles:
 
 - **Admin** - manages tickets and sprints.
-- **Employee** - views tickets and sprint information according to assigned permission.
+- **Employee** - views tickets and sprint information according to their ticket assignments.
 
 **Technologies Used**
 - Python
@@ -60,6 +60,9 @@ DB_USER=your-database-user
 DB_PASSWORD=your-database-password
 DB_HOST=localhost
 DB_PORT=5432
+
+USE_HTTPS=False
+CSRF_TRUSTED_ORIGINS=
 ```
 
 Replace the placeholder values with your local database credentials.
@@ -95,6 +98,10 @@ python manage.py runserver
 The application will be available at:
 
 http://127.0.0.1:8000/
+
+**Django admin**
+
+http://127.0.0.1:8000/admin/
 
 **API Documentation**
 
