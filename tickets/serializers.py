@@ -32,7 +32,9 @@ class TicketSerializer(serializers.ModelSerializer):
 
     # validate the sprint assignment.
     def validate_sprint(self, value):
-
+        """
+        Forbid ticket assignments to closed sprints.
+        """
         # None/Null is still valid, it belongs in the backlog
         if value is None:
             return value

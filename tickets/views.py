@@ -13,8 +13,43 @@ from accounts.models import User
 from django_filters.rest_framework import DjangoFilterBackend
 from .filters import TicketFilter, UserTicketFilter
 from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema_view
 
-# tickets CRUD
+# swagger descriptions
+@extend_schema_view(
+    list=extend_schema(
+        summary="List tickets",
+        description=(
+            "Administrators can retrieve all tickets. "
+            "Employees can only retrieve tickets assigned to them. "
+            "Supports filtering and pagination."
+        )
+    ),
+    retrieve=extend_schema(
+        summary="Retrieve a ticket",
+        description="Retrieve an accessible ticket by its ID."
+    ),
+    create=extend_schema(
+        summary="Create a ticket",
+        description=(
+            "Administrator only. The creator is automatically set to the authenticated user. "
+            "Tickets without a sprint (null) are considered part the backlog."
+        )
+    ),
+    update=extend_schema(
+        summary="Replace a ticket",
+        description="Administrator only. Update all writable ticket fields."
+    ),
+    partial_update=extend_schema(
+        summary="Partially update a ticket",
+        description="Administrator only. Update selected ticket fields."
+    ),
+    destroy=extend_schema(
+        summary="Delete a ticket",
+        description="Administrator only. Permanently delete a ticket."
+    )
+)
+#tickets CRUD
 class TicketViewSet(ModelViewSet):
 
     # filtering
@@ -42,10 +77,21 @@ class TicketViewSet(ModelViewSet):
         serializer.save(creator=self.request.user)
 
     # get backlog ( tickets which are not assigned to a sprint )
-    @extend_schema(responses=TicketSerializer(many=True))
+    @extend_schema(
+        summary="Retreive backlog tickets",
+        description=(
+                "Returns tickets not assigned to a sprint. Employees can only retreive their own tickets."
+        ),
+        responses=TicketSerializer(many=True),
+    )
     @action(detail=False, methods=['get']) # detail = false because we dont need a sprint ID to look them up
     def backlog(self, request):
+        """
+        Retrieve tickets which lack an assigned sprint.
 
+        Administrators can see all backlog tickets, while employees
+        only see tickets assigned to themselves.
+        """
         tickets = self.get_queryset().filter(sprint__isnull=True)
 
         tickets = self.filter_queryset(tickets)
@@ -63,7 +109,12 @@ class TicketViewSet(ModelViewSet):
 
 
 class UserTicketListView(ListAPIView): # using ListAPIView since its designed for collection readonly type of endpoints
+    """
+    Retrieve tickets which are assigned to a specified user.
 
+    Administrators may retrieve tickets belonging to any user.
+    Employees may only retreive tickets which are assigned to themselves.
+    """
     filter_backends = [DjangoFilterBackend]
     filterset_class = UserTicketFilter
 

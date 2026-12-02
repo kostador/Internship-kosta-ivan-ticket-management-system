@@ -3,7 +3,11 @@ from django.conf import settings
 
 
 class Ticket(models.Model):
+    """
+    Represents a work ticket with a priority and estimation.
 
+    Tickets without a sprint belong to the backlog.
+    """
     class Priority(models.TextChoices):
         #enumerate choices for ticket priority
         LOW = "LOW", "Low" # first is database value, second is display value

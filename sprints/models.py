@@ -3,7 +3,11 @@ from django.conf import settings
 
 
 class Sprint(models.Model):
+    """
+    Represents a sprint (time-limited work cycle containing assigned tickets).
 
+    A sprint can be active or closed.
+    """
     class Status(models.TextChoices):
         # enumerate choices for sprint status
         ACTIVE = 'ACTIVE', "Active" # first is database value, second is display value
@@ -35,6 +39,7 @@ class Sprint(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        # database level constraints
         constraints = [
             models.CheckConstraint( # start date must be at least earlier than end date
                 condition=models.Q(
